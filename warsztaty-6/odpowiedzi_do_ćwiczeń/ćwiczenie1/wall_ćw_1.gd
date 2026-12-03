@@ -1,5 +1,5 @@
 @tool
-class_name WallĆw1
+class_name WallĆwI
 extends StaticBody2D
 
 

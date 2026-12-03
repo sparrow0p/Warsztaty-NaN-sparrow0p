@@ -4,98 +4,23 @@
 [ext_resource type="PackedScene" uid="uid://df4ubqj0qnibv" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://dhoagaa6bbwim" path="res://scripts/wall.gd" id="4_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://cfai5tvlclw2q" path="res://graphics/log.png" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://d17utvi55drwl" path="res://odpowiedzi_do_ćwiczeń/ćwiczenie1/wall_ćw_1.gd" id="6_tefeu"]
 [ext_resource type="Texture2D" uid="uid://sv04ec118e00" path="res://graphics/pipe.png" id="7_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://c13qfbckwqcll" path="res://scenes/tree.tscn" id="8_85g3d"]
 [ext_resource type="Texture2D" uid="uid://cwlmmop3dl7qk" path="res://graphics/bamboo.png" id="8_tipki"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6xl0"]
-size = Vector2(112, 4)
-
-[sub_resource type="GDScript" id="GDScript_o6xl0"]
-script/source = "@tool
-class_name WallĆw1
-extends StaticBody2D
-
-
-@export var length: int:
-	get:
-		return length
-	set(value):
-		value = clampi(value, 0, 100)
-		length = value
-		set_length(value)
-
-@export var sprite_node: Node2D
-
-@export var collision_shape: CollisionShape2D:
-	get:
-		return collision_shape
-	set(value):
-		if value != null:
-			value.shape = RectangleShape2D.new()
-			value.shape.size = Vector2(length * texture_width, 4)
-		
-		collision_shape = value
-
-@export var texture: Texture2D = load(\"uid://cfai5tvlclw2q\"):
-	get:
-		return texture
-	set(value):
-		texture = value
-		texture_width = value.get_width()
-		update_width()
-
-var texture_width: int = 8
-
-
-func set_length(value):
-	if not Engine.is_editor_hint():
-		return
-	
-	collision_shape.shape.size.x = value * texture_width
-	collision_shape.position.x = value * (texture_width / 2.0) - texture_width / 2.0
-	
-	if sprite_node:
-		var child_count: int = sprite_node.get_child_count()
-		
-		if child_count > value:
-			#var nodes: Array[Node] = sprite_node.get_children().filter(func(sprite: Sprite2D): return sprite.get_index() >= value)
-			var nodes: Array[Node] = []
-			for child in sprite_node.get_children():
-				if child.get_index() >= value:
-					nodes.append(child)
-			
-			for node in nodes:
-				node.queue_free()
-			
-		elif child_count < value:
-			for i in range(child_count, value):
-				var sprite = Sprite2D.new()
-				sprite.texture = texture
-				sprite_node.add_child(sprite, true)
-				sprite.owner = get_tree().edited_scene_root
-				sprite.position.x = i * texture_width
-				sprite.position.y = -14
-
-
-func update_width():
-	if not Engine.is_editor_hint():
-		return
-	
-	collision_shape.shape.size.x = length * texture_width
-	collision_shape.position.x = length * (texture_width / 2.0) - texture_width / 2.0
-	
-	for i in sprite_node.get_child_count():
-		var sprite: Sprite2D = sprite_node.get_child(i)
-		sprite.position.x = i * texture_width
-		sprite.texture = texture
-"
+[ext_resource type="Script" uid="uid://cbrjef1s552jh" path="res://odpowiedzi_do_ćwiczeń/ćwiczenie2/wall_ćw_2.gd" id="9_85g3d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
-size = Vector2(80, 4)
+size = Vector2(112, 4)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_85g3d"]
-size = Vector2(40, 4)
+size = Vector2(96, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_choun"]
+size = Vector2(64, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ya4ey"]
+size = Vector2(8, 116)
 
 [node name="Main" type="Node2D" unique_id=1843178493]
 y_sort_enabled = true
@@ -106,6 +31,15 @@ texture = ExtResource("1_0wfyh")
 metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=170683396 instance=ExtResource("1_o5qli")]
+
+[node name="Tree" parent="." unique_id=912823330 instance=ExtResource("8_85g3d")]
+position = Vector2(-128, -128)
+
+[node name="Tree2" parent="." unique_id=763722181 instance=ExtResource("8_85g3d")]
+position = Vector2(64, -160)
+
+[node name="Tree3" parent="." unique_id=1516243641 instance=ExtResource("8_85g3d")]
+position = Vector2(-104, 112)
 
 [node name="Wall" type="StaticBody2D" parent="." unique_id=425407448 node_paths=PackedStringArray("sprite_node", "collision_shape")]
 position = Vector2(-64, -104)
@@ -176,103 +110,198 @@ texture = ExtResource("5_tbgi4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=1469509470]
 position = Vector2(52, 0)
-shape = SubResource("RectangleShape2D_o6xl0")
+shape = SubResource("RectangleShape2D_tipki")
 
-[node name="WallĆw1" type="StaticBody2D" parent="." unique_id=1247050369 node_paths=PackedStringArray("sprite_node", "collision_shape")]
-position = Vector2(136, -160)
-script = SubResource("GDScript_o6xl0")
-length = 5
+[node name="WallĆwI" type="StaticBody2D" parent="." unique_id=298567638 node_paths=PackedStringArray("sprite_node", "collision_shape")]
+position = Vector2(-176, -72)
+script = ExtResource("6_tefeu")
+length = 6
 sprite_node = NodePath("Node2D")
 collision_shape = NodePath("CollisionShape2D")
 texture = ExtResource("7_o6xl0")
 metadata/_custom_type_script = "uid://d17utvi55drwl"
 
-[node name="Node2D" type="Node2D" parent="WallĆw1" unique_id=1280593104]
+[node name="Node2D" type="Node2D" parent="WallĆwI" unique_id=645364922]
 
-[node name="Sprite2D" type="Sprite2D" parent="WallĆw1/Node2D" unique_id=1040920746]
+[node name="Sprite2D" type="Sprite2D" parent="WallĆwI/Node2D" unique_id=395208520]
 position = Vector2(0, -14)
 texture = ExtResource("7_o6xl0")
 
-[node name="Sprite2D2" type="Sprite2D" parent="WallĆw1/Node2D" unique_id=2002551680]
+[node name="Sprite2D2" type="Sprite2D" parent="WallĆwI/Node2D" unique_id=2078194815]
 position = Vector2(16, -14)
 texture = ExtResource("7_o6xl0")
 
-[node name="Sprite2D3" type="Sprite2D" parent="WallĆw1/Node2D" unique_id=619439570]
+[node name="Sprite2D3" type="Sprite2D" parent="WallĆwI/Node2D" unique_id=782239853]
 position = Vector2(32, -14)
 texture = ExtResource("7_o6xl0")
 
-[node name="Sprite2D4" type="Sprite2D" parent="WallĆw1/Node2D" unique_id=1738631209]
+[node name="Sprite2D4" type="Sprite2D" parent="WallĆwI/Node2D" unique_id=1791540791]
 position = Vector2(48, -14)
 texture = ExtResource("7_o6xl0")
 
-[node name="Sprite2D5" type="Sprite2D" parent="WallĆw1/Node2D" unique_id=100832943]
+[node name="Sprite2D5" type="Sprite2D" parent="WallĆwI/Node2D" unique_id=1538301109]
 position = Vector2(64, -14)
 texture = ExtResource("7_o6xl0")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WallĆw1" unique_id=530728106]
-position = Vector2(32, 0)
-shape = SubResource("RectangleShape2D_tipki")
+[node name="Sprite2D6" type="Sprite2D" parent="WallĆwI/Node2D" unique_id=1748180423]
+position = Vector2(80, -14)
+texture = ExtResource("7_o6xl0")
 
-[node name="WallĆw2" type="StaticBody2D" parent="." unique_id=1563714731 node_paths=PackedStringArray("sprite_node", "collision_shape")]
-position = Vector2(-216, -56)
-script = SubResource("GDScript_o6xl0")
-length = 10
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallĆwI" unique_id=1635438505]
+position = Vector2(40, 0)
+shape = SubResource("RectangleShape2D_85g3d")
+
+[node name="WallĆwI2" type="StaticBody2D" parent="." unique_id=1984625170 node_paths=PackedStringArray("sprite_node", "collision_shape")]
+position = Vector2(144, -168)
+script = ExtResource("6_tefeu")
+length = 16
 sprite_node = NodePath("Node2D")
 collision_shape = NodePath("CollisionShape2D")
 texture = ExtResource("8_tipki")
 metadata/_custom_type_script = "uid://d17utvi55drwl"
 
-[node name="Node2D" type="Node2D" parent="WallĆw2" unique_id=1413622955]
+[node name="Node2D" type="Node2D" parent="WallĆwI2" unique_id=1120609030]
 
-[node name="Sprite2D" type="Sprite2D" parent="WallĆw2/Node2D" unique_id=1712447358]
+[node name="Sprite2D" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=1850297933]
 position = Vector2(0, -14)
 texture = ExtResource("8_tipki")
 
-[node name="Sprite2D2" type="Sprite2D" parent="WallĆw2/Node2D" unique_id=1376581252]
+[node name="Sprite2D2" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=979237418]
 position = Vector2(4, -14)
 texture = ExtResource("8_tipki")
 
-[node name="Sprite2D3" type="Sprite2D" parent="WallĆw2/Node2D" unique_id=2116842169]
+[node name="Sprite2D3" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=455671783]
 position = Vector2(8, -14)
 texture = ExtResource("8_tipki")
 
-[node name="Sprite2D4" type="Sprite2D" parent="WallĆw2/Node2D" unique_id=516428678]
+[node name="Sprite2D4" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=1347272095]
 position = Vector2(12, -14)
 texture = ExtResource("8_tipki")
 
-[node name="Sprite2D5" type="Sprite2D" parent="WallĆw2/Node2D" unique_id=1774858073]
+[node name="Sprite2D5" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=1597261012]
 position = Vector2(16, -14)
 texture = ExtResource("8_tipki")
 
-[node name="Sprite2D6" type="Sprite2D" parent="WallĆw2/Node2D" unique_id=1765510333]
+[node name="Sprite2D6" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=184252318]
 position = Vector2(20, -14)
 texture = ExtResource("8_tipki")
 
-[node name="Sprite2D7" type="Sprite2D" parent="WallĆw2/Node2D" unique_id=1005960883]
+[node name="Sprite2D7" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=1570576296]
 position = Vector2(24, -14)
 texture = ExtResource("8_tipki")
 
-[node name="Sprite2D8" type="Sprite2D" parent="WallĆw2/Node2D" unique_id=1840284822]
+[node name="Sprite2D8" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=1996620067]
 position = Vector2(28, -14)
 texture = ExtResource("8_tipki")
 
-[node name="Sprite2D9" type="Sprite2D" parent="WallĆw2/Node2D" unique_id=1805865670]
+[node name="Sprite2D9" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=1187203081]
 position = Vector2(32, -14)
 texture = ExtResource("8_tipki")
 
-[node name="Sprite2D10" type="Sprite2D" parent="WallĆw2/Node2D" unique_id=1098786554]
+[node name="Sprite2D10" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=1908823374]
 position = Vector2(36, -14)
 texture = ExtResource("8_tipki")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WallĆw2" unique_id=1167729422]
-position = Vector2(18, 0)
-shape = SubResource("RectangleShape2D_85g3d")
+[node name="Sprite2D11" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=1067642205]
+position = Vector2(40, -14)
+texture = ExtResource("8_tipki")
 
-[node name="Tree" parent="." unique_id=912823330 instance=ExtResource("8_85g3d")]
-position = Vector2(-128, -128)
+[node name="Sprite2D12" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=44589437]
+position = Vector2(44, -14)
+texture = ExtResource("8_tipki")
 
-[node name="Tree2" parent="." unique_id=763722181 instance=ExtResource("8_85g3d")]
-position = Vector2(64, -160)
+[node name="Sprite2D13" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=295724510]
+position = Vector2(48, -14)
+texture = ExtResource("8_tipki")
 
-[node name="Tree3" parent="." unique_id=1516243641 instance=ExtResource("8_85g3d")]
-position = Vector2(-104, 112)
+[node name="Sprite2D14" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=397555342]
+position = Vector2(52, -14)
+texture = ExtResource("8_tipki")
+
+[node name="Sprite2D15" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=1531133800]
+position = Vector2(56, -14)
+texture = ExtResource("8_tipki")
+
+[node name="Sprite2D16" type="Sprite2D" parent="WallĆwI2/Node2D" unique_id=1430075196]
+position = Vector2(60, -14)
+texture = ExtResource("8_tipki")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallĆwI2" unique_id=1942336333]
+position = Vector2(30, 0)
+shape = SubResource("RectangleShape2D_choun")
+
+[node name="WallĆwII" type="StaticBody2D" parent="." unique_id=2016341738 node_paths=PackedStringArray("sprite_node", "collision_shape")]
+position = Vector2(248, -184)
+script = ExtResource("9_85g3d")
+length = 15
+sprite_node = NodePath("Node2D")
+collision_shape = NodePath("CollisionShape2D")
+axis = 1
+texture = ExtResource("5_tbgi4")
+metadata/_custom_type_script = "uid://cbrjef1s552jh"
+
+[node name="Node2D" type="Node2D" parent="WallĆwII" unique_id=473622021]
+
+[node name="Sprite2D" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=462111245]
+position = Vector2(0, -14)
+texture = ExtResource("5_tbgi4")
+
+[node name="Sprite2D2" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=795407430]
+position = Vector2(0, -6)
+texture = ExtResource("5_tbgi4")
+
+[node name="Sprite2D3" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=917234649]
+position = Vector2(0, 2)
+texture = ExtResource("5_tbgi4")
+
+[node name="Sprite2D4" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=555447049]
+position = Vector2(0, 10)
+texture = ExtResource("5_tbgi4")
+
+[node name="Sprite2D5" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=711742032]
+position = Vector2(0, 18)
+texture = ExtResource("5_tbgi4")
+
+[node name="Sprite2D6" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=1563732018]
+position = Vector2(0, 26)
+texture = ExtResource("5_tbgi4")
+
+[node name="Sprite2D7" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=471268856]
+position = Vector2(0, 34)
+texture = ExtResource("5_tbgi4")
+
+[node name="Sprite2D8" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=2037725537]
+position = Vector2(0, 42)
+texture = ExtResource("5_tbgi4")
+
+[node name="Sprite2D9" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=1644547831]
+position = Vector2(0, 50)
+texture = ExtResource("5_tbgi4")
+
+[node name="Sprite2D10" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=579081644]
+position = Vector2(0, 58)
+texture = ExtResource("5_tbgi4")
+
+[node name="Sprite2D11" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=1440158056]
+position = Vector2(0, 66)
+texture = ExtResource("5_tbgi4")
+
+[node name="Sprite2D12" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=1871935418]
+position = Vector2(0, 74)
+texture = ExtResource("5_tbgi4")
+
+[node name="Sprite2D13" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=1630592690]
+position = Vector2(0, 82)
+texture = ExtResource("5_tbgi4")
+
+[node name="Sprite2D14" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=939925286]
+position = Vector2(0, 90)
+texture = ExtResource("5_tbgi4")
+
+[node name="Sprite2D15" type="Sprite2D" parent="WallĆwII/Node2D" unique_id=1478883523]
+position = Vector2(0, 98)
+texture = ExtResource("5_tbgi4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallĆwII" unique_id=430970346]
+position = Vector2(0, 56)
+shape = SubResource("RectangleShape2D_ya4ey")
