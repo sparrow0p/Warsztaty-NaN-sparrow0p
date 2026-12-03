@@ -1,0 +1,11 @@
+Ćwiczenie "Shifting Walls":
+W folderze graphics są 2 różne alternatywne sprity na ściane (bamboo i pipe), however mają inne szerokości.
+Dodaj do zmiennej texture w wall.gd funkcje get i set,
+aby zapewnić odpowiednią szerokość collision shape i rozmieszczenie fragmentów ściany
+
+Ćwiczenie Advanced "The Other Way Around":
+Do skryptu wall.gd dodaj zmienną axis z funkcjami get i set.
+Axis może być typu bool, int lub enum
+Po odpowiednim ustawienu axis, ściana powinna być ułożona pionowo lub poziomo.
+(w trybie pionowym z każdym powiększeniem length - collision_shape.shape.size.y powinien się powiększyć zamiast x,
+a kolejne sprity powinny być układane pionowo w dół)

@@ -2,17 +2,96 @@
 
 [ext_resource type="Texture2D" uid="uid://brycmjeiginbk" path="res://graphics/simple_world.png" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://df4ubqj0qnibv" path="res://scenes/player.tscn" id="1_o5qli"]
-[ext_resource type="PackedScene" uid="uid://c13qfbckwqcll" path="res://scenes/tree.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://dhoagaa6bbwim" path="res://scripts/wall.gd" id="4_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://cfai5tvlclw2q" path="res://graphics/log.png" id="5_tbgi4"]
-[ext_resource type="Script" uid="uid://d17utvi55drwl" path="res://odpowiedzi_do_ćwiczeń/ćwiczenie1/wall_ćw_1.gd" id="6_tefeu"]
 [ext_resource type="Texture2D" uid="uid://sv04ec118e00" path="res://graphics/pipe.png" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://c13qfbckwqcll" path="res://scenes/tree.tscn" id="8_85g3d"]
 [ext_resource type="Texture2D" uid="uid://cwlmmop3dl7qk" path="res://graphics/bamboo.png" id="8_tipki"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbgi4"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6xl0"]
 size = Vector2(112, 4)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tefeu"]
+[sub_resource type="GDScript" id="GDScript_o6xl0"]
+script/source = "@tool
+class_name WallĆw1
+extends StaticBody2D
+
+
+@export var length: int:
+	get:
+		return length
+	set(value):
+		value = clampi(value, 0, 100)
+		length = value
+		set_length(value)
+
+@export var sprite_node: Node2D
+
+@export var collision_shape: CollisionShape2D:
+	get:
+		return collision_shape
+	set(value):
+		if value != null:
+			value.shape = RectangleShape2D.new()
+			value.shape.size = Vector2(length * texture_width, 4)
+		
+		collision_shape = value
+
+@export var texture: Texture2D = load(\"uid://cfai5tvlclw2q\"):
+	get:
+		return texture
+	set(value):
+		texture = value
+		texture_width = value.get_width()
+		update_width()
+
+var texture_width: int = 8
+
+
+func set_length(value):
+	if not Engine.is_editor_hint():
+		return
+	
+	collision_shape.shape.size.x = value * texture_width
+	collision_shape.position.x = value * (texture_width / 2.0) - texture_width / 2.0
+	
+	if sprite_node:
+		var child_count: int = sprite_node.get_child_count()
+		
+		if child_count > value:
+			#var nodes: Array[Node] = sprite_node.get_children().filter(func(sprite: Sprite2D): return sprite.get_index() >= value)
+			var nodes: Array[Node] = []
+			for child in sprite_node.get_children():
+				if child.get_index() >= value:
+					nodes.append(child)
+			
+			for node in nodes:
+				node.queue_free()
+			
+		elif child_count < value:
+			for i in range(child_count, value):
+				var sprite = Sprite2D.new()
+				sprite.texture = texture
+				sprite_node.add_child(sprite, true)
+				sprite.owner = get_tree().edited_scene_root
+				sprite.position.x = i * texture_width
+				sprite.position.y = -14
+
+
+func update_width():
+	if not Engine.is_editor_hint():
+		return
+	
+	collision_shape.shape.size.x = length * texture_width
+	collision_shape.position.x = length * (texture_width / 2.0) - texture_width / 2.0
+	
+	for i in sprite_node.get_child_count():
+		var sprite: Sprite2D = sprite_node.get_child(i)
+		sprite.position.x = i * texture_width
+		sprite.texture = texture
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
 size = Vector2(80, 4)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_85g3d"]
@@ -27,15 +106,6 @@ texture = ExtResource("1_0wfyh")
 metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=170683396 instance=ExtResource("1_o5qli")]
-
-[node name="Tree1" parent="." unique_id=912823330 instance=ExtResource("3_sugp2")]
-position = Vector2(-136, -80)
-
-[node name="Tree2" parent="." unique_id=1262232275 instance=ExtResource("3_sugp2")]
-position = Vector2(-88, 88)
-
-[node name="Tree3" parent="." unique_id=1279824755 instance=ExtResource("3_sugp2")]
-position = Vector2(48, -120)
 
 [node name="Wall" type="StaticBody2D" parent="." unique_id=425407448 node_paths=PackedStringArray("sprite_node", "collision_shape")]
 position = Vector2(-64, -104)
@@ -106,11 +176,11 @@ texture = ExtResource("5_tbgi4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=1469509470]
 position = Vector2(52, 0)
-shape = SubResource("RectangleShape2D_tbgi4")
+shape = SubResource("RectangleShape2D_o6xl0")
 
 [node name="WallĆw1" type="StaticBody2D" parent="." unique_id=1247050369 node_paths=PackedStringArray("sprite_node", "collision_shape")]
 position = Vector2(136, -160)
-script = ExtResource("6_tefeu")
+script = SubResource("GDScript_o6xl0")
 length = 5
 sprite_node = NodePath("Node2D")
 collision_shape = NodePath("CollisionShape2D")
@@ -141,11 +211,11 @@ texture = ExtResource("7_o6xl0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallĆw1" unique_id=530728106]
 position = Vector2(32, 0)
-shape = SubResource("RectangleShape2D_tefeu")
+shape = SubResource("RectangleShape2D_tipki")
 
 [node name="WallĆw2" type="StaticBody2D" parent="." unique_id=1563714731 node_paths=PackedStringArray("sprite_node", "collision_shape")]
 position = Vector2(-216, -56)
-script = ExtResource("6_tefeu")
+script = SubResource("GDScript_o6xl0")
 length = 10
 sprite_node = NodePath("Node2D")
 collision_shape = NodePath("CollisionShape2D")
@@ -197,3 +267,12 @@ texture = ExtResource("8_tipki")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallĆw2" unique_id=1167729422]
 position = Vector2(18, 0)
 shape = SubResource("RectangleShape2D_85g3d")
+
+[node name="Tree" parent="." unique_id=912823330 instance=ExtResource("8_85g3d")]
+position = Vector2(-128, -128)
+
+[node name="Tree2" parent="." unique_id=763722181 instance=ExtResource("8_85g3d")]
+position = Vector2(64, -160)
+
+[node name="Tree3" parent="." unique_id=1516243641 instance=ExtResource("8_85g3d")]
+position = Vector2(-104, 112)
